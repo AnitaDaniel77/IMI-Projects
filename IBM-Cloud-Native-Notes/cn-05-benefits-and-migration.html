@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-05 Cloud Native Benefits and Cloud Migration</title>
+</head>
+<body>
+  <h1>cn-05 Cloud Native Benefits and Cloud Migration</h1>
+
+  <h2>Words in this lesson</h2>
+  <ul>
+    <li>Cloud migration: moving applications, data and IT systems from your own servers into the cloud.</li>
+    <li>Portability: the app can move between cloud providers without a rewrite.</li>
+    <li>Visibility (observability): being able to see what the system is doing through logs, metrics and traces.</li>
+    <li>DevOps: Development plus Operations working as one team, with automation in between.</li>
+    <li>Strangler fig pattern: replacing a monolith piece by piece, with a router in front deciding which requests go to the old system and which to the new one. It's named after a vine that slowly grows around a tree until it replaces it.</li>
+  </ul>
+
+  <h2>Four benefits of cloud native apps</h2>
+  <ol>
+    <li>Cost-effective and scalable: pay only for what you use, and scale each part on its own.</li>
+    <li>Portable and reliable: runs across different clouds, with less downtime.</li>
+    <li>Easy to manage, with clear visibility: small independent parts are easier to update, and monitoring shows how the system is performing so you can act early.</li>
+    <li>Collaboration, DevOps and security: faster development cycles, with security built in from the start rather than added at the end.</li>
+  </ol>
+  <p>Memory tip: <strong>C</strong>ost, <strong>P</strong>ortable, <strong>M</strong>anage, <strong>D</strong>evOps. "Cloud Platforms Make Deployments easy."</p>
+
+  <h2>Cloud migration</h2>
+  <p>Why companies move:</p>
+  <ul>
+    <li>the current system is unreliable</li>
+    <li>support costs keep rising</li>
+    <li>upgrades are hard to roll out</li>
+  </ul>
+  <p>What makes it hard:</p>
+  <ul>
+    <li>money (it costs before it saves)</li>
+    <li>skill gaps (the team may not know cloud tools yet)</li>
+    <li>resistance to change</li>
+  </ul>
+  <p>Real-life example: my relocation to Stellenbosch. There's a good reason to move, it costs money upfront, I have to learn a new area, and part of me would rather stay where things are familiar. You plan it, move in stages, and keep the old place until the new one is ready.</p>
+
+  <h2>First decision: monolith or microservices?</h2>
+  <ul>
+    <li>Monolith: one unit, simple to run and manage, but any change means redeploying the whole app.</li>
+    <li>Microservices: small independent services, updated one at a time without touching the rest.</li>
+  </ul>
+  <p>My take: the reading leans towards microservices, but a small app with a small team can be better off as a monolith. Microservices pay off when parts need to scale, change or fail separately. My Fraud Rule Engine is a single service, and that's the right size for it.</p>
+
+  <h2>The goal either way</h2>
+  <p>Efficiency, cost-effectiveness and security compliance (meeting the rules, like POPIA in South Africa or banking regulations).</p>
+
+  <h2>How to migrate safely: strangler fig</h2>
+  <ol>
+    <li>Put a router (API gateway) in front of the monolith. All traffic goes through it.</li>
+    <li>Build one feature as a new microservice, for example payments.</li>
+    <li>Switch the router so payment requests go to the new service. Everything else still goes to the monolith.</li>
+    <li>Repeat feature by feature until the monolith does nothing and can be switched off.</li>
+  </ol>
+  <p>Real-life example: renovating a house room by room while you still live in it, instead of moving out and knocking the whole thing down.</p>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+migrated = { "/payments" }
+
+FOR each incoming request
+    IF its path is in migrated
+        send to the new microservice
+    ELSE
+        send to the old monolith
+
+LATER: add "/accounts" to migrated, nothing else changes
+  </code></pre>
+</body>
+</html>

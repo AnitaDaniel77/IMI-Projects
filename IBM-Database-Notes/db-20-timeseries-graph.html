@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>db-20 Time Series and Graph NoSQL Databases</title>
+</head>
+<body>
+  <h1>db-20 Introduction to Time Series and Graph NoSQL Databases</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>ISO 8601: the International Organization for Standardization's date format, like 2026-12-01T12:46:00Z. Biggest unit first, so dates sort correctly.</li>
+    <li>CPU: Central Processing Unit, the computer's brain. Servers log its usage every few seconds.</li>
+    <li>IoT: Internet of Things, devices like sensors that send readings all day.</li>
+    <li>ASCII: American Standard Code for Information Interchange, the basic keyboard characters. "ASCII art" means drawing pictures with them, like ()-[]-&gt;().</li>
+    <li>Bolt: the protocol (set of rules for talking) that Java uses to connect to Neo4j, on port 7687.</li>
+  </ul>
+
+  <h2>Part 1: Time series databases</h2>
+  <p>A time series database is a NoSQL database built for time-stamped data, where every value is tied to the moment it was recorded. It's built for asking "what happened over time?"</p>
+  <p>Used for:</p>
+  <ul>
+    <li>server monitoring (CPU, memory, network usage)</li>
+    <li>stock prices over time</li>
+    <li>temperature and weather readings from IoT sensors</li>
+  </ul>
+  <p>Real-life example: your car's odometer photos for the relocation claim. Each photo is a reading with a time. On its own, one reading means little. The value is in the series: start, stopovers, arrival.</p>
+
+  <h3>How InfluxDB organises data</h3>
+  <ul>
+    <li>Measurement: like a table, for example temperature.</li>
+    <li>Tags: indexed key and value pairs used to filter and group, like location and sensor_id. Indexed means fast to search.</li>
+    <li>Fields: the actual recorded values, like value=22.5. Fields are not indexed.</li>
+    <li>Timestamp: when the reading happened, in ISO 8601. If you leave it out, InfluxDB uses the current time.</li>
+  </ul>
+  <p>Tip: tags describe what you search by, and fields are what you measure. Ask yourself "would I ever filter by this?" If yes, make it a tag.</p>
+  <p>Real-life example: a branch's daily cash count. The measurement is "cash count", the tags are branch and till number (what you'd filter by), the field is the rand amount (what you measured), and the timestamp is when it was counted.</p>
+
+  <h3>InfluxDB CRUD</h3>
+  <ul>
+    <li>Create: INSERT a reading with tags and a field.</li>
+    <li>Read: SELECT readings from a time range, like the last hour.</li>
+    <li>Delete: DELETE readings older than a cutoff, like 30 days. This is called a retention clean-up.</li>
+    <li>Update: time series data is rarely updated. A reading is a fact about a moment, so you add new readings instead.</li>
+  </ul>
+  <p>now() means the current time. now() - 1h means one hour ago, and now() - 30d means 30 days ago.</p>
+
+  <h2>Part 2: Graph databases</h2>
+  <p>A graph database stores entities as nodes and relationships as edges. The relationships are stored directly, so the database doesn't need joins to find connections. It's fast when the connections matter as much as the data.</p>
+  <p>Used for:</p>
+  <ul>
+    <li>social networks (follows, friends, likes)</li>
+    <li>recommendation engines (people who bought X also bought Y)</li>
+    <li>fraud detection (spotting rings of accounts linked by the same device, phone or address)</li>
+    <li>knowledge graphs, like Google's panel of facts about a person or place</li>
+  </ul>
+  <p>Real-life example: a family tree. In a table you'd need several joins to find "my cousin's husband". In a graph you just follow the lines.</p>
+  <p>Fraud link to my Fraud Rule Engine: my velocity rule counts one account's transactions in a table. A graph would catch something tables struggle with: five "different" accounts all using the same cellphone number and device. Each account looks clean on its own, and the ring only shows up in the connections.</p>
+
+  <h3>Neo4j's property graph model</h3>
+  <ul>
+    <li>Nodes: entities, like User, Product, Post. The label (User) works like a type.</li>
+    <li>Edges (relationships): connections with a direction and a name, like FOLLOWS, PURCHASED, LIKES.</li>
+    <li>Properties: extra details on either one, like name: "Alice" on a node or since: 2025 on a relationship.</li>
+  </ul>
+
+  <h3>Cypher syntax</h3>
+  <ul>
+    <li>Nodes go in round brackets: (a:User). Here a is a variable name and User is the label.</li>
+    <li>Relationships go in square brackets: [:FOLLOWS].</li>
+    <li>Arrows show direction: (a)-[:FOLLOWS]-&gt;(b) means a follows b.</li>
+  </ul>
+  <p>Tip: read Cypher out loud as a sentence. (alice)-[:FOLLOWS]-&gt;(bob) reads "Alice follows Bob". The query looks like a drawing of what you're looking for.</p>
+
+  <h3>Neo4j CRUD</h3>
+  <ul>
+    <li>Create: CREATE makes nodes and relationships in one go.</li>
+    <li>Read: MATCH a pattern, then RETURN what you want.</li>
+    <li>Update: MATCH the nodes, then CREATE a new relationship. To change a property, use SET (for example, SET a.city = "Stellenbosch").</li>
+    <li>Delete: MATCH the relationship, give it a variable (r), then DELETE r. To delete a node that still has relationships, use DETACH DELETE.</li>
+  </ul>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+TIME SERIES (InfluxDB)
+  INSERT reading: measurement temperature, tags location + sensor_id, field value
+  SELECT every reading where time is within the last hour
+  DELETE every reading where time is older than 30 days
+
+GRAPH (Neo4j, from Java)
+  CONNECT to Neo4j over Bolt
+  CREATE Alice and Bob, with Alice FOLLOWS Bob
+  MATCH everyone Alice follows, PRINT their names
+  CREATE a Post, then Alice LIKES that post
+  SET a property on Alice (update)
+  MATCH the FOLLOWS link from Alice to Bob, DELETE it
+  CLOSE the connection
+  </code></pre>
+
+  <h2>Choosing a database</h2>
+  <ul>
+    <li>Relational (MySQL, PostgreSQL): structured data needing strong consistency, like balances.</li>
+    <li>Document (MongoDB): items with varying shapes, like catalogues and content.</li>
+    <li>Time series (InfluxDB): readings over time, like monitoring and sensors.</li>
+    <li>Graph (Neo4j): connected data, like networks, recommendations and fraud rings.</li>
+  </ul>
+
+  <h2>Key takeaways</h2>
+  <ul>
+    <li>Time series databases store time-stamped data efficiently and are built for data that changes over time.</li>
+    <li>InfluxDB uses measurements, tags (indexed) and fields (values).</li>
+    <li>Graph databases store relationships natively as edges between nodes, so connected queries don't need joins.</li>
+    <li>Neo4j uses Cypher, where the query looks like the pattern you want.</li>
+  </ul>
+</body>
+</html>

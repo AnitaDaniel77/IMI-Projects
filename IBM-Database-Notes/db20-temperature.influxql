@@ -1,0 +1,10 @@
+-- db-20: time series CRUD in InfluxDB (InfluxQL)
+
+-- Create: measurement,tags then field (no timestamp, so Influx uses now)
+INSERT temperature,location=office,sensor_id=S1 value=22.5
+
+-- Read: everything from the last hour
+SELECT * FROM temperature WHERE time > now() - 1h
+
+-- Delete: clean up readings older than 30 days
+DELETE FROM temperature WHERE time < now() - 30d

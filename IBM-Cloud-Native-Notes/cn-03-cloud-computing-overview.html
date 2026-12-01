@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-03 Overview of Cloud Computing</title>
+</head>
+<body>
+  <h1>cn-03 Overview of Cloud Computing</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>NIST: National Institute of Standards and Technology, the US body whose cloud definition everyone quotes.</li>
+    <li>IaaS: Infrastructure as a Service. You rent servers, storage and networking.</li>
+    <li>PaaS: Platform as a Service. You get tools and a runtime to build and deploy apps.</li>
+    <li>SaaS: Software as a Service. Finished software on a subscription.</li>
+  </ul>
+
+  <h2>What cloud computing is</h2>
+  <p>It's on-demand computing (from single applications up to whole data centres) over the internet, where you pay for what you use.</p>
+  <p>NIST definition in plain words: easy, on-demand network access to a shared pool of computing resources (networks, servers, storage, applications, services) that can be switched on and off quickly with almost no admin or contact with the provider.</p>
+  <p>Real-life example: electricity. You don't own a power station. You plug in, use what you need, and pay for the units on your bill.</p>
+
+  <h2>Memory hook: 5, 3, 3</h2>
+  <p>5 essential characteristics, 3 deployment models, 3 service models.</p>
+
+  <h2>The 5 essential characteristics</h2>
+  <ol>
+    <li>On-demand self-service: you get processing power, storage and network yourself through a simple interface, without talking to a person. Like opening a Capitec account in the app instead of queueing at a branch.</li>
+    <li>Broad network access: you can reach it over the network from phones, tablets, laptops and workstations. Like using the banking app, the website or the ATM, all on the same account.</li>
+    <li>Resource pooling: the provider shares one big pool of hardware between many customers (multi-tenant) and moves resources around as demand changes. You don't know or care which physical machine you're on. That sharing is what makes it cheap. Like a block of flats sharing one water supply instead of each flat drilling its own borehole.</li>
+    <li>Rapid elasticity: you scale up when you need more and back down when you don't. Like a supermarket opening extra tills at month-end and closing them on a quiet Tuesday.</li>
+    <li>Measured service: usage is monitored and reported, and you pay only for what you use. If you're not using it, you're not paying. Like a prepaid electricity meter.</li>
+  </ol>
+  <p>Memory tip: <strong>O</strong>n, <strong>B</strong>road, <strong>P</strong>ool, <strong>E</strong>lastic, <strong>M</strong>easured. "Our Bank Pays Every Month."</p>
+
+  <h2>The 3 deployment models</h2>
+  <ul>
+    <li>Public: the provider owns the hardware and many companies share it over the internet (AWS, Azure, Google Cloud, IBM Cloud).</li>
+    <li>Private: the cloud is for one organisation only. It can sit in their own building (on-premises) or be run for them by a provider.</li>
+    <li>Hybrid: public and private working together. For example, a bank keeps customer records in its private cloud and runs a marketing website in the public cloud.</li>
+  </ul>
+  <p>Real-life example: public is a taxi (shared, pay per trip), private is your own car (yours only, you maintain it), hybrid is driving to the station and taking the train.</p>
+
+  <h2>The 3 service models (the computing stack, bottom to top)</h2>
+  <ul>
+    <li>IaaS (infrastructure layer): servers, networking, storage and data centre space without running them yourself. You still manage the operating system and everything above.</li>
+    <li>PaaS (platform layer): hardware plus the software tools to develop and deploy apps. You just bring the code.</li>
+    <li>SaaS (application layer): finished software hosted centrally and licensed by subscription, also called "on-demand software". Gmail, Teams and Zoom.</li>
+  </ul>
+  <p>Tip: the further up the stack you go, the less you manage and the less you control.</p>
+
+  <h2>Why it matters</h2>
+  <p>It makes computing cheaper, and companies can react faster to their market because they don't have to buy and set up hardware first.</p>
+
+  <h2>Pseudocode: elasticity and measured service</h2>
+  <pre><code>
+FOR each hour of the day
+    look at how many requests came in
+    servers needed = requests / requests one server can handle (round up, at least 1)
+    scale up or down to that number
+    bill = bill + servers x hourly rate
+PRINT the total bill
+COMPARE with keeping enough servers for the busiest hour all day
+  </code></pre>
+</body>
+</html>

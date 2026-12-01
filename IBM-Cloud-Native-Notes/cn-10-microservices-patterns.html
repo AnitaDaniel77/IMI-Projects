@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-10 Microservices Patterns</title>
+</head>
+<body>
+  <h1>cn-10 Microservices Patterns</h1>
+
+  <h2>Acronyms and words in this lesson</h2>
+  <ul>
+    <li>SPA: Single-Page Application. One page that never fully reloads. JavaScript fetches data and updates parts of the screen.</li>
+    <li>BFF: Backend for Frontend. A separate backend for each type of screen (mobile, web).</li>
+    <li>Service discovery: a way for services to find each other's current addresses.</li>
+    <li>Instance: one running copy of a service. There can be many copies of the same service.</li>
+    <li>Aggregate: a group of objects treated as one unit, like an order that holds its products.</li>
+    <li>Pattern: a proven, reusable solution to a common problem.</li>
+  </ul>
+
+  <h2>1. Single-Page Application (SPA)</h2>
+  <ul>
+    <li>The user enters once, and the page never reloads or navigates away.</li>
+    <li>Built with HTML, CSS and JavaScript. It calls REST services and updates parts of the screen.</li>
+    <li>Simpler front end, but more work for the backend services.</li>
+    <li>Works well for one channel. It's poor across many channels (mobile and web) because one backend has to serve very different screens.</li>
+  </ul>
+  <p>Real-life example: Gmail. You open it once, and new emails and folders load without the whole page refreshing. The React Little Lemon app I built is an SPA.</p>
+
+  <h2>2. Backend for Frontend (BFF)</h2>
+  <ul>
+    <li>Adds a layer between each user experience and the services it calls.</li>
+    <li>One backend per interface: a mobile BFF and a web BFF. Each one is a microservice.</li>
+    <li>Each BFF calls the right services and shapes the data for its screen. Mobile gets less data for a small screen and slower networks, and web gets the full picture.</li>
+    <li>It replaces one monolithic backend full of "if mobile, do this, if web, do that" logic.</li>
+  </ul>
+  <p>Real-life example: the Capitec app versus Capitec online banking on a laptop. Same accounts behind them, but the phone shows a short summary and the laptop shows full tables and statements.</p>
+
+  <h2>3. Strangler</h2>
+  <p>Split a web app by its URLs into business areas, and replace one area at a time with a microservice. Old and new live side by side in the same URL space until the old one can be switched off (coded in cn-05). The three steps:</p>
+  <ol>
+    <li>Transform: build a parallel new site, in the cloud or in the current environment.</li>
+    <li>Coexist: keep the old site live, and redirect newly built features to the new site bit by bit.</li>
+    <li>Eliminate: remove or stop maintaining the old functionality once its traffic has moved.</li>
+  </ol>
+  <p>Memory tip: "TCE." Transform, Coexist, Eliminate, like building a new bridge next to the old one, using both for a while, then demolishing the old one.</p>
+
+  <h2>4. Service discovery</h2>
+  <ul>
+    <li>Services need to find each other, but instances keep changing because of scaling, upgrades, failures and shutdowns.</li>
+    <li>A registry keeps track of which instances are alive and where they are.</li>
+    <li>A load balancer can use it for health checks, and to move traffic away from failed instances.</li>
+  </ul>
+  <p>Real-life example: an Uber dispatch. Drivers log on and off all day. The app doesn't keep a fixed list. It asks "which drivers are online and nearby right now?" every time.</p>
+
+  <h2>5. Entity and aggregate</h2>
+  <p>An entity is a single thing with an id (a product). An aggregate groups related entities into one unit (an order holding a buyer's products). You save and load the aggregate as a whole. OrderDetails with its OrderItems in my retail backend is an aggregate.</p>
+
+  <h2>6. Adapter</h2>
+  <p>It translates between objects that otherwise don't fit together, like a travel plug adapter. It's often used for third-party APIs. My cn-08 legacy wrapper is an adapter.</p>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+SERVICE DISCOVERY
+  registry: account-service has instances on ports 8081, 8082, 8083
+  8082 fails its health check, so mark it DOWN
+  lookup(account-service) returns only healthy instances, taking turns (round robin)
+
+BFF
+  both BFFs ask the registry for an account-service instance
+  mobile BFF: return name and balance only
+  web BFF: return name, balance, last 5 transactions and the branch
+  </code></pre>
+</body>
+</html>

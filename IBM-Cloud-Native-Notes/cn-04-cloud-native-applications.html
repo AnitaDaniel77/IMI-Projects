@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-04 Cloud Native Applications</title>
+</head>
+<body>
+  <h1>cn-04 Cloud Native Applications</h1>
+
+  <h2>Words and acronyms in this lesson</h2>
+  <ul>
+    <li>UI: User Interface, the screens people use.</li>
+    <li>Load balancer: spreads incoming requests across several servers.</li>
+    <li>Stateful: the server remembers you between requests (your cart sits in that server's memory).</li>
+    <li>Stateless: the server remembers nothing between requests. Anything that must last is kept in a shared store like a database or cache.</li>
+    <li>Container: your code packed together with its libraries and dependencies so it runs the same anywhere (Docker).</li>
+    <li>Control plane: the software that decides where containers run and how they talk.</li>
+    <li>Kubernetes: schedules and runs containers. Istio: a service mesh that manages traffic and security between microservices. Knative: runs containers in a serverless way, scaling to zero when idle.</li>
+    <li>Middleware: software between your code and the system, like a runtime or a message queue.</li>
+    <li>On-premise: on the company's own servers, not in a public cloud.</li>
+    <li>Multi-cloud: using more than one public cloud provider at the same time.</li>
+  </ul>
+
+  <h2>Monolith</h2>
+  <ul>
+    <li>One piece of software that tightly couples the UI, business logic and data layer.</li>
+    <li>Often stateful, and relies on a load balancer to spread users across servers.</li>
+    <li>Hard to scale, and if a server goes down, users on it have a bad experience.</li>
+  </ul>
+
+  <h2>Cloud native</h2>
+  <ul>
+    <li>Designed to use what the cloud offers.</li>
+    <li>Made of microservices that together form the app, each scaled on its own.</li>
+    <li>Microservices usually ship in containers, so they run anywhere.</li>
+  </ul>
+  <p>Real-life example: a monolith is a combo meal where you can't get extra chips without ordering a whole second meal. Cloud native is ordering à la carte, so you just add more chips.</p>
+
+  <h2>The cloud native stack (bottom to top)</h2>
+  <ol>
+    <li>Cloud infrastructure: the environment, whether public, private, hybrid or multi-cloud.</li>
+    <li>Scheduling and orchestration: control planes like Kubernetes, Istio and Knative.</li>
+    <li>Application and data services: backing services and runtimes (middleware), and connecting your code to services on other clouds or on-premise.</li>
+    <li>Application code: your actual cloud native app.</li>
+  </ol>
+  <p>Memory tip, bottom to top: "I Schedule Apps, then Code." Infrastructure, Scheduling, App and data services, Code.</p>
+  <p>Real-life example: a shopping mall. The land and building are the infrastructure. Mall management decides which shop goes where and handles security (orchestration). Shared services like electricity, parking and card machines are the application and data services. The shops themselves are the application code.</p>
+
+  <h2>When to build cloud native</h2>
+  <p>The course says everything in the cloud should take a cloud native approach. That means code should use standard tools for:</p>
+  <ul>
+    <li>logging (the same log format everywhere)</li>
+    <li>events</li>
+    <li>a shared catalogue, so all services describe logs and events the same way</li>
+    <li>tracing, to follow one request across many microservices</li>
+  </ul>
+  <p>Anything standardised is something developers don't have to build themselves. They just plug into it.</p>
+
+  <h2>Commoditisation: why it's a benefit</h2>
+  <p>As technology matures, common services move lower down the stack and become standard and cheap (a commodity). Developers then spend their time on features in the application code layer, not on plumbing. That's "engineering at scale".</p>
+  <p>Real-life example: shops in a mall don't build their own power supply or card machine network, so they can focus on what they sell.</p>
+
+  <h2>Pseudocode: stateful vs stateless behind a load balancer</h2>
+  <pre><code>
+STATEFUL
+  each server keeps its own cart in memory
+  request 1 goes to server A: add headphones (cart lives on A)
+  server A goes down
+  request 2 goes to server B: B has no cart, customer loses the headphones
+
+STATELESS
+  servers keep nothing, carts live in one shared store
+  request 1 goes to server A: add headphones to the shared store
+  server A goes down
+  request 2 goes to server B: B reads the shared store, cart is still there
+  </code></pre>
+</body>
+</html>

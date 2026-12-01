@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-07 Overview of Hybrid Cloud</title>
+</head>
+<body>
+  <h1>cn-07 Overview of Hybrid Cloud</h1>
+
+  <h2>Acronyms and words in this lesson</h2>
+  <ul>
+    <li>Tenant: one customer sharing a provider's hardware. Multi-tenant means many customers on the same machines.</li>
+    <li>On-premises (on-prem): hardware in the organisation's own building.</li>
+    <li>Legacy data centre: traditional servers the company bought, installed and maintains itself, with no cloud features.</li>
+    <li>PaaS and IaaS: Platform and Infrastructure as a Service.</li>
+    <li>SECaaS (Security as a Service): the vendor provides security as a service, for example securing the hardware.</li>
+    <li>Cloud Paks: IBM's bundles of containerised software that run the same way in any cloud or on-prem.</li>
+    <li>DAP: Digital Analytics Program. Tools to analyse data across the business.</li>
+    <li>HIP: Hybrid Integration Platform. Software that connects and manages systems spread across clouds and on-prem.</li>
+    <li>Middleware: software between your code and the system, like runtimes and message queues.</li>
+  </ul>
+
+  <h2>What a hybrid cloud is</h2>
+  <p>It's one or more public clouds combined with one or more private cloud environments, often including legacy on-prem servers too.</p>
+
+  <h2>The four environment types</h2>
+  <ul>
+    <li>Public cloud: run by an external vendor, many tenants share the hardware, can span many locations.</li>
+    <li>Hosted private cloud: run by an external vendor for one organisation only.</li>
+    <li>On-prem private cloud: owned, hosted and managed by the organisation itself.</li>
+    <li>Legacy on-prem data centre: the organisation installs and maintains all its own hardware and software.</li>
+  </ul>
+  <p>Real-life example, using where you keep your car. Public cloud is a shared mall parking lot. A hosted private cloud is a reserved bay someone else looks after. An on-prem private cloud is your own garage with a remote and a camera. A legacy data centre is your own garage where you also fix the door yourself when it breaks.</p>
+
+  <h2>How they compare</h2>
+  <h3>Control</h3>
+  <p>Private cloud gives the most control over the environment and data. That's important, sometimes mandatory, for very sensitive data or strict regulations. Banks in South Africa must protect personal information under POPIA (the Protection of Personal Information Act) and follow Reserve Bank rules.</p>
+
+  <h3>Upgrades and investment risk</h3>
+  <ul>
+    <li>Public and hosted private: use PaaS and IaaS on demand and get the latest technology quickly, so you're not stuck with old kit.</li>
+    <li>On-prem private: you have to plan storage and memory upgrades ahead.</li>
+    <li>Legacy data centre: the most risk, because you're locked into long-term hardware purchases.</li>
+  </ul>
+
+  <h3>Security responsibility</h3>
+  <ul>
+    <li>Public and hosted private: the vendor secures the hardware (Security as a Service), so the organisation focuses on securing its data and applications.</li>
+    <li>On-prem and legacy: the organisation secures hardware, data and applications itself.</li>
+  </ul>
+
+  <h3>Ready-made services</h3>
+  <ul>
+    <li>Public and hosted private: access to catalogues of tested databases, APIs and apps (like the IBM Cloud catalogue), which saves build time.</li>
+    <li>On-prem and legacy: mostly build, test and deploy those yourself, which costs more time and money.</li>
+  </ul>
+
+  <h2>Extra hybrid benefits (IBM's examples)</h2>
+  <ul>
+    <li>Cloud Paks: run containerised software and middleware the same way on any cloud or on-prem, with open data access across clouds for analytics (DAPs).</li>
+    <li>HIPs: manage the automated platforms across the hybrid setup.</li>
+    <li>DAP plus HIP together: track and control resources across a changing hybrid IT setup.</li>
+  </ul>
+
+  <h2>Key takeaways</h2>
+  <ul>
+    <li>Hybrid means public plus private, including legacy on-prem alongside hosted cloud.</li>
+    <li>On-demand disk and memory means no big upfront spend on peak capacity.</li>
+    <li>Developers focus on business features, not storage and memory.</li>
+  </ul>
+
+  <h2>Pseudocode: a hybrid placement policy</h2>
+  <pre><code>
+FOR each workload
+    IF it holds sensitive or regulated data
+        place in PRIVATE (on-prem private cloud)
+    ELSE IF it has spiky, unpredictable traffic
+        place in PUBLIC (scale on demand)
+    ELSE
+        place in HOSTED PRIVATE
+    PRINT where it went and why
+  </code></pre>
+</body>
+</html>

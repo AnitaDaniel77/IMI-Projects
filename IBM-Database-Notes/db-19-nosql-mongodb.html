@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>db-19 Introduction to Document-Based NoSQL Databases</title>
+</head>
+<body>
+  <h1>db-19 Introduction to Document-Based NoSQL Databases (MongoDB)</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>NoSQL: "Not only SQL". Databases that don't store data in tables and rows.</li>
+    <li>JSON: JavaScript Object Notation. Text made of key and value pairs, like {"name": "Anita"}.</li>
+    <li>BSON: Binary JSON. MongoDB's faster, computer-friendly version of JSON. It also supports extra types like dates.</li>
+    <li>CRUD: Create, Read, Update, Delete. The four basic things you do with data.</li>
+    <li>GUI: Graphical User Interface. A program you click in, instead of typing commands.</li>
+    <li>IoT: Internet of Things. Devices like smart meters and trackers that send data all day.</li>
+    <li>XML: eXtensible Markup Language. Another text format for data, using tags like &lt;name&gt;.</li>
+  </ul>
+
+  <h2>Why NoSQL exists</h2>
+  <p>Relational databases like MySQL and PostgreSQL are great for structured data that needs strong consistency, like account balances. Some data doesn't fit neat tables, though. NoSQL trades strict structure for flexibility, scaling and fast queries on certain kinds of work.</p>
+  <p>Use NoSQL when:</p>
+  <ul>
+    <li>the schema (the shape of the data) changes often</li>
+    <li>the data is semi-structured or unstructured (JSON, XML, time-series data like readings every second)</li>
+    <li>you need high availability and horizontal scaling (adding more servers, not a bigger server)</li>
+    <li>relationships are complex, like social networks or "people who bought this also bought" recommendations</li>
+  </ul>
+  <p>Real-life example: a relational table is a printed bank form where every customer fills in the same boxes. A NoSQL document is a blank page where each customer writes what applies to them. The form is better for balances. The blank page is better when every product or post looks different.</p>
+
+  <h2>MongoDB terms compared to SQL</h2>
+  <ul>
+    <li>Database stays database.</li>
+    <li>Table becomes collection.</li>
+    <li>Row becomes document.</li>
+    <li>Column becomes field.</li>
+  </ul>
+  <p>A collection doesn't force a schema, so two documents in "products" can have different fields. A collection is created automatically the first time you insert into it. Documents can also hold nested data, like a list of tags or a "specs" object inside a product.</p>
+  <p>Real-life example: a collection is a filing drawer labelled "products". Each document is a folder in it. One folder holds a warranty card, another holds a size chart, and the drawer doesn't mind.</p>
+
+  <h2>Where MongoDB is used</h2>
+  <ul>
+    <li>Content management systems that store user posts and comments of any shape</li>
+    <li>E-commerce catalogues where a phone and a shirt have completely different attributes</li>
+    <li>Real-time analytics storing logs and events from IoT devices</li>
+  </ul>
+
+  <h2>Three ways to talk to MongoDB</h2>
+  <ul>
+    <li>mongosh: the MongoDB shell, a command line that runs JavaScript commands.</li>
+    <li>MongoDB Compass: a free GUI where you write and run queries by clicking.</li>
+    <li>Drivers: libraries that let Java, Python or Node.js code run the same operations. In Java this is mongodb-driver-sync.</li>
+  </ul>
+  <p>Real-life example: you can check your balance at the ATM (mongosh), in the app (Compass) or through another bank's system that connects to yours (driver). Same account, different doors.</p>
+
+  <h2>Query structure</h2>
+  <pre><code>db.collection.method(query, update, options)</code></pre>
+  <ul>
+    <li>db: the current database</li>
+    <li>collection: which collection, like products</li>
+    <li>method: insertOne, find, findOne, updateOne, deleteOne, deleteMany</li>
+    <li>query: which documents to target, like { product_id: "A123" }</li>
+    <li>update: what to change (update methods only)</li>
+    <li>options: extras like sort or limit</li>
+  </ul>
+  <p>Tip for reading any Mongo query: read it right to left as a sentence. "In the products collection of this db, updateOne where product_id is A123, set stock to 75."</p>
+
+  <h2>CRUD in MongoDB</h2>
+  <ul>
+    <li>Create: insertOne adds one document. The collection is created if it's missing.</li>
+    <li>Read: find returns all matching documents. findOne returns only the first match.</li>
+    <li>Update: updateOne with $set changes only the named field and leaves the rest of the document alone.</li>
+    <li>Delete: deleteOne removes the first match. deleteMany removes every match, like a whole category.</li>
+  </ul>
+  <p>Real-life example for $set: changing your cellphone number at the bank. The consultant updates that one field and doesn't reprint your whole profile. Without $set, you'd be replacing the whole document.</p>
+  <p>Careful: deleteMany with an empty filter, deleteMany({}), deletes everything in the collection. It's the same danger as DELETE FROM products with no WHERE in SQL.</p>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+CONNECT to MongoDB at localhost
+OPEN database "shop", collection "products"
+
+CREATE: insert product A123 (name, price, category, stock 50, tags)
+CREATE: insert product B456 with different fields (a nested warranty)
+
+READ: get every product, print each one
+READ: get the first product where product_id = "A123", print it
+
+UPDATE: where product_id = "A123", set stock to 75 (other fields untouched)
+
+DELETE: remove one product where product_id = "A123"
+DELETE: remove all products where category = "Electronics"
+
+CLOSE the connection
+  </code></pre>
+
+  <h2>SQL vs MongoDB side by side</h2>
+  <ul>
+    <li>INSERT INTO products ... becomes db.products.insertOne({...})</li>
+    <li>SELECT * FROM products becomes db.products.find()</li>
+    <li>SELECT * ... WHERE product_id = 'A123' LIMIT 1 becomes db.products.findOne({product_id: "A123"})</li>
+    <li>UPDATE ... SET stock = 75 WHERE ... becomes db.products.updateOne({product_id: "A123"}, {$set: {stock: 75}})</li>
+    <li>DELETE ... WHERE category = 'Electronics' becomes db.products.deleteMany({category: "Electronics"})</li>
+  </ul>
+
+  <h2>Key takeaways</h2>
+  <ul>
+    <li>NoSQL suits large distributed data, semi-structured or unstructured data, and real-time analytics.</li>
+    <li>MongoDB stores JSON-like BSON documents inside collections, with no fixed schema.</li>
+    <li>Queries are JavaScript, run in mongosh, Compass or through a driver.</li>
+    <li>For bank balances, a relational database with strong consistency is still the safer pick. MongoDB fits catalogues, logs and content.</li>
+  </ul>
+</body>
+</html>

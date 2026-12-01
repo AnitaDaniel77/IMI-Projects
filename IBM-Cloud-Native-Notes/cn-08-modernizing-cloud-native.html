@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-08 Modernizing with Cloud Native Technologies</title>
+</head>
+<body>
+  <h1>cn-08 Modernizing with Cloud Native Technologies</h1>
+
+  <h2>Acronyms and words in this lesson</h2>
+  <ul>
+    <li>TDD: Test-Driven Development. Write the test first, then the code that makes it pass.</li>
+    <li>BDD: Behaviour-Driven Development. Describe what the system should do from the outside (Given, When, Then), not how it works inside.</li>
+    <li>CI/CD: Continuous Integration / Continuous Delivery. Code is always tested and always ready to release.</li>
+    <li>API: Application Programming Interface.</li>
+    <li>API first: design the API before building the service, so other teams can start using it early.</li>
+    <li>Loosely coupled: services barely depend on each other's insides, so you can change one without breaking the rest.</li>
+    <li>Refactor: change the code's structure without changing what it does.</li>
+    <li>Lift and shift: move an app to the cloud as it is, with little or no code change.</li>
+    <li>Re-platform: move to a new runtime (like containers) with small changes.</li>
+  </ul>
+
+  <h2>What app modernisation is</h2>
+  <p>It's taking a legacy app and updating its platform, how it's deployed and how its code is structured, so developers work faster and it costs less to run. It affects all three stages: build, deploy and run.</p>
+
+  <h2>The journey: three steps</h2>
+  <ol>
+    <li>Containerise: put the existing software in containers with minor updates and move it to the cloud.</li>
+    <li>Refactor: change and extend the app over time so it fits the cloud better.</li>
+    <li>Transform: end up with a true cloud native app built on loosely coupled microservices and an API-first design.</li>
+  </ol>
+  <p>Real-life example: moving house. First you pack everything into boxes and move it as is (containerise). Then you unpack and rearrange to suit the new place (refactor). Eventually you've renovated it into the home you wanted (transform).</p>
+
+  <h2>Practices that help</h2>
+  <ul>
+    <li>TDD: every line of code is backed by a test.</li>
+    <li>BDD: focus on behaviour seen from the outside.</li>
+    <li>CI/CD: DevOps pipelines test code continuously so it can be released at any time.</li>
+    <li>Agile: iterative project management that delivers value quickly.</li>
+    <li>Scrum: a framework for incremental delivery with small, cross-functional, self-managing teams, plus set roles, rules and artifacts.</li>
+    <li>Microservices: one app made of many loosely coupled, independently deployable services that talk through APIs.</li>
+    <li>Containers: standalone units holding the code with its libraries, dependencies and runtime.</li>
+  </ul>
+
+  <h2>Benefits</h2>
+  <ul>
+    <li>Developer efficiency: no more "it works on my machine". Everyone uses the same container, so bugs are easier to reproduce and fix.</li>
+    <li>Operational optimisation: set up the DevOps pipeline once, and it runs automatically on every commit or merged pull request.</li>
+    <li>Easier deployment and maintenance: code is replaced, not patched, which cuts the time to get to the cloud.</li>
+    <li>Cloud-ready: standard containers get the cloud's built-in scaling and flexibility.</li>
+  </ul>
+  <p>The result is lower costs and more productive developers.</p>
+  <p>Real-life example of "replaced, not patched": swapping a broken light fitting for a new one instead of rewiring the old one live.</p>
+
+  <h2>Modernisation patterns</h2>
+  <ol>
+    <li>Strangle the monolith: break it into microservices one feature at a time until nothing is left (see cn-05).</li>
+    <li>Leave it, build new: don't touch the old app, but build every new feature as a microservice.</li>
+    <li>Lift and shift portions: refactor parts so they can move to the cloud. It's possible, but a full restructure pays off more in the long run.</li>
+    <li>Wrap it in APIs: leave the complex parts as they are and expose them through APIs, so new apps call the API instead of the legacy code.</li>
+    <li>Move the monolith to a cloud runtime: run it on cloud infrastructure so it at least gets cloud scaling. Some parts can stay on-prem while others move to public or private clouds.</li>
+  </ol>
+  <p>Memory tip: "Strangle, Start new, Shift, Shield, Ship." Strangle it, start new features outside it, shift parts, shield it behind an API, ship the whole thing to a cloud runtime.</p>
+
+  <h2>Pseudocode: pattern 4, wrap legacy in an API</h2>
+  <pre><code>
+LEGACY system: old method names, amounts in cents as text, codes like "00" for success
+
+NEW API wrapper:
+    getBalance(account)
+        call legacy, convert "0001234567" cents to R12 345.67
+    transfer(from, to, amount)
+        convert rand to cents text, call legacy
+        translate "00" to SUCCESS, "51" to INSUFFICIENT_FUNDS
+
+new apps only ever call the wrapper, never the legacy code
+  </code></pre>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-09 Monolith vs SOA vs Microservices</title>
+</head>
+<body>
+  <h1>cn-09 Monolith vs SOA vs Microservices</h1>
+
+  <h2>Acronyms and words in this lesson</h2>
+  <ul>
+    <li>SOA: Service Oriented Architecture. The enterprise is built from reusable services, with a provider that offers each service and consumers that use it.</li>
+    <li>TLS: Transport Layer Security, the encryption behind https.</li>
+    <li>Cross-cutting concern: something many features need, like security or logging.</li>
+    <li>Windows Forms: an old style of Windows desktop app, the classic monolith example.</li>
+  </ul>
+
+  <h2>Monolith</h2>
+  <ul>
+    <li>All or most of the functionality runs in one process, organised in internal layers (security, reporting, analytics, UI, data access).</li>
+    <li>The layers are tightly connected and depend on each other.</li>
+    <li>Good: simple, everything in one codebase.</li>
+    <li>Bad: as it grows it gets complex and hard to change, and adopting new technology can mean rewriting the whole app.</li>
+    <li>Example: a Windows Forms app with UI, logic and data access in one codebase. Only the database sits outside.</li>
+  </ul>
+
+  <h2>SOA (Service Oriented Architecture)</h2>
+  <ul>
+    <li>Built on a provider and consumer model. Services are discrete units of functionality that integrate smoothly and are easy to reuse.</li>
+    <li>Each service has three parts:
+      <ol>
+        <li>Interface: how the provider carries out requests from consumers.</li>
+        <li>Contract: the agreed rules for how provider and consumer interact.</li>
+        <li>Implementation: the actual service code.</li>
+      </ol>
+    </li>
+    <li>Good: more reliable, and teams can build in parallel because the contract is fixed.</li>
+    <li>Bad: can get complex, slows rapid development, and is expensive. It usually suits big enterprise teams only.</li>
+    <li>Scope: enterprise-wide. Example: a bank exposing its existing systems as loosely coupled services, one per business function, so other parts of the bank can reuse them.</li>
+  </ul>
+  <p>Memory tip for the three parts: "I Can Implement." Interface, Contract, Implementation.</p>
+  <p>Real-life example: a SIM card contract. The contract says what you get and what you pay. The interface is how you use it (dial, data, USSD codes). The implementation is the network behind it, which you never see.</p>
+
+  <h2>Microservices</h2>
+  <ul>
+    <li>Like SOA: loosely coupled, reusable, specialised parts that often work independently.</li>
+    <li>Unlike SOA: each service owns its own data and doesn't share it. That's why each can scale on its own and pick its own technology.</li>
+    <li>Good: easy to develop (one unit of work equals one service), and flexible to add new technology.</li>
+    <li>Challenges:
+      <ul>
+        <li>Security: every service needs its own, for example TLS on every connection.</li>
+        <li>Debugging: finding the root cause is harder when a request passes through many services.</li>
+      </ul>
+    </li>
+    <li>Scope: application-scoped. Example: an e-commerce app with separate order, security and analytics services.</li>
+    <li>Microservices break up one application. They don't define how separate applications talk to each other.</li>
+  </ul>
+
+  <h2>Side by side</h2>
+  <ul>
+    <li>Monolith: one process, interconnected and interdependent.</li>
+    <li>SOA: enterprise-wide, focused on integration and reuse through contracts.</li>
+    <li>Microservices: application-scoped, focused on targeted scaling and flexibility, each with its own data.</li>
+  </ul>
+  <p>Real-life example: a monolith is one big department store with one till. SOA is a whole shopping mall agreeing on shared services every shop can use (security, parking, card machines). Microservices are one shop split into independent counters, each with its own stockroom.</p>
+
+  <h2>Pseudocode: an SOA service</h2>
+  <pre><code>
+CONTRACT: request has account and amount, response has status and message
+          amount must be above zero, account must not be blank
+
+INTERFACE: "send me a PaymentRequest, I send back a PaymentResponse"
+
+IMPLEMENTATION: check the contract rules, then process
+
+CONSUMERS: the app team and the branch team both use the same interface
+           neither knows or cares how the implementation works
+  </code></pre>
+</body>
+</html>

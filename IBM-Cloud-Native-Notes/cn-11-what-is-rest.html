@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-11 What is REST?</title>
+</head>
+<body>
+  <h1>cn-11 What is REST?</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>REST: Representational State Transfer. An architectural style for how applications talk over a network.</li>
+    <li>API: Application Programming Interface.</li>
+    <li>HTTP: Hypertext Transfer Protocol, the language of the web.</li>
+    <li>CRUD: Create, Read, Update, Delete.</li>
+    <li>URI: Uniform Resource Identifier, the address of a resource, like /products/7.</li>
+    <li>JSON: JavaScript Object Notation, the usual data format REST APIs send.</li>
+  </ul>
+
+  <h2>What REST is</h2>
+  <p>It's a lightweight, flexible way to connect applications, and the most common way microservices talk to each other. REST is a style, a set of rules, not a library or product.</p>
+
+  <h2>Three characteristics that make an API RESTful</h2>
+  <ol>
+    <li>All requests go through HTTP.</li>
+    <li>Stateless client-server communication.</li>
+    <li>A uniform interface between components.</li>
+  </ol>
+  <p>Memory tip: "HSU." HTTP, Stateless, Uniform.</p>
+
+  <h2>1. HTTP methods map to CRUD</h2>
+  <ul>
+    <li>POST creates a record.</li>
+    <li>GET reads a record.</li>
+    <li>PUT updates a record.</li>
+    <li>DELETE deletes a record.</li>
+  </ul>
+
+  <h2>2. Stateless</h2>
+  <p>Each request carries everything needed to handle it, and the server keeps no memory of earlier requests. Roy Fielding, who created REST, said session state is kept entirely on the client. That's why REST scales: any server can answer any request (see the stateful vs stateless example in cn-04).</p>
+  <p>Real-life example: a parcel courier. Every parcel has the full address on it. The driver doesn't need to remember your last delivery to drop off this one.</p>
+
+  <h2>3. Uniform interface (the main benefit)</h2>
+  <ul>
+    <li>The same rules apply wherever the request comes from.</li>
+    <li>One piece of data lives at one URI. Product 7 is always /products/7.</li>
+    <li>A resource returns everything the client is likely to need, like the product's name and price together.</li>
+  </ul>
+  <p>Real-life example: street addresses. Every house has one address, and anyone, whether the post office, a courier or a friend, uses the same format to find it.</p>
+
+  <h2>Example from the video: CEX.IO</h2>
+  <p>CEX.IO is a cryptocurrency exchange with a public REST API for prices and market data. It documents every call with its request and response in JSON, plus samples in several languages including Java. For example, you can ask for the last price of a currency pair.</p>
+
+  <h2>Status codes I'll see (not in the video, but I'll need them)</h2>
+  <ul>
+    <li>200 OK, 201 Created, 204 No Content (deleted).</li>
+    <li>400 Bad Request, 404 Not Found, 405 Method Not Allowed.</li>
+  </ul>
+
+  <h2>Pseudocode: a REST API with no framework</h2>
+  <pre><code>
+products = in-memory map of id to (name, price)
+
+ON request to /products
+    GET  -> list all, 200
+    POST -> body "name,price", give it the next id, 201
+
+ON request to /products/{id}
+    IF id not found -> 404
+    GET    -> that product, 200
+    PUT    -> replace with body "name,price", 200
+    DELETE -> remove, 204
+
+anything else -> 405
+  </code></pre>
+
+  <h2>Tip</h2>
+  <p>Read any REST call as a sentence: METHOD plus URI. "DELETE /products/7" means "delete product 7". If the sentence makes sense, the API is well designed.</p>
+</body>
+</html>

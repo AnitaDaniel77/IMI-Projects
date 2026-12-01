@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-06 Cloud Native Computing Foundation</title>
+</head>
+<body>
+  <h1>cn-06 Cloud Native Computing Foundation (CNCF)</h1>
+
+  <h2>Acronyms and words in this lesson</h2>
+  <ul>
+    <li>CNCF: Cloud Native Computing Foundation, a neutral body that guides cloud native technology.</li>
+    <li>TOC: Technical Oversight Committee, the CNCF's review board that accepts projects.</li>
+    <li>CI/CD: Continuous Integration / Continuous Delivery.</li>
+    <li>Open governance: decisions are made openly by many members, not owned by one company.</li>
+    <li>Vendor agnostic: not favouring any one company's product.</li>
+    <li>Service mesh: a layer that manages traffic, security and monitoring between microservices (for example, Istio or Linkerd).</li>
+    <li>Immutable infrastructure: you never patch a running server. You replace it with a fresh one built from the same image.</li>
+    <li>Declarative API: you describe the end state you want ("3 copies running"), and the system works out how to get there.</li>
+    <li>Observability: being able to see inside a running system through logs, metrics and traces.</li>
+  </ul>
+
+  <h2>What the CNCF is</h2>
+  <ul>
+    <li>Founded by the Linux Foundation in 2015, shortly after Kubernetes 1.0 was released.</li>
+    <li>Founding members: IBM, Red Hat, Google, CoreOS, Mesosphere, Twitter, Intel, Cisco, Docker and VMware.</li>
+    <li>Brings experts from competing companies together to agree on shared, standard guidance. Open governance is key.</li>
+  </ul>
+  <p>Real-life example: like the Banking Association of South Africa. Competing banks sit at one table to agree common standards so everything works together, then go back to competing.</p>
+
+  <h2>CNCF's view of cloud native</h2>
+  <p>Cloud native technology lets organisations build and run scalable apps in public, private and hybrid clouds. Its examples are containers, service meshes, microservices, immutable infrastructure and declarative APIs.</p>
+
+  <h2>Mission</h2>
+  <ul>
+    <li>Make cloud native computing ubiquitous (everywhere).</li>
+    <li>Make cloud native innovation accessible to everyone.</li>
+  </ul>
+
+  <h2>What the CNCF is responsible for</h2>
+  <ol>
+    <li>Stewardship of projects: keeping the technology available to the community, protecting trademarks and logos, and keeping the brand consistent so the user experience and compatibility stay the same everywhere.</li>
+    <li>Growing the ecosystem: evaluating new technologies, encouraging the community to deliver them, and fitting them into the bigger picture.</li>
+    <li>Fostering common technical standards.</li>
+    <li>Promoting technologies: yearly events and conferences (KubeCon + CloudNativeCon), education and collaboration.</li>
+    <li>Making technology accessible and reliable: fully integrated, qualified builds released on a regular, predictable schedule.</li>
+  </ol>
+  <p>Memory tip: "Some Great Standards Promote Access." Stewardship, Growth, Standards, Promotion, Accessibility.</p>
+
+  <h2>Project maturity levels (lowest to highest)</h2>
+  <ol>
+    <li>Sandbox: early stage and experimental.</li>
+    <li>Incubating: growing adoption, being proven.</li>
+    <li>Graduated: stable, widely used, production-ready. Kubernetes and Prometheus are graduated.</li>
+  </ol>
+  <p>The level depends on how fast it's being adopted, how long it's been around, and how reliable it is for real production use. The higher the level, the more marketing and promotion the CNCF gives it.</p>
+  <p>The video says "Incubated", but the CNCF's official word is "Incubating".</p>
+  <p>Real-life example: my own path. IMI bootcamp (sandbox), then trainee (incubating), then placed in a team (graduated).</p>
+
+  <h2>The trail map: a recommended order for adopting cloud native</h2>
+  <ol>
+    <li>Containerisation</li>
+    <li>CI/CD</li>
+    <li>Orchestration and application definition</li>
+    <li>Observability and analysis</li>
+    <li>Service proxy, discovery and mesh</li>
+    <li>Networking, policy and security</li>
+    <li>Distributed database and storage</li>
+    <li>Streaming and messaging</li>
+    <li>Container registry and runtime</li>
+    <li>Software distribution</li>
+  </ol>
+  <p>At every step, a company chooses whether to build it themselves, use a vendor's product, or skip it.</p>
+  <p>Memory tip for the first four, which come up most: "Containers, Continuous delivery, Conductor, Cameras." Package it, ship it automatically, let something run it, then watch it.</p>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+MATURITY goes SANDBOX then INCUBATING then GRADUATED (never skips a level)
+
+FOR each trail map step in order
+    IF I have used it in a project, mark done and name the project
+    ELSE mark not yet
+PRINT how far along the trail I am
+  </code></pre>
+</body>
+</html>

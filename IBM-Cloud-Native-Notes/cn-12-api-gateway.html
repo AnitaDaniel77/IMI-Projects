@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-12 Introduction to API Gateway</title>
+</head>
+<body>
+  <h1>cn-12 Introduction to API Gateway</h1>
+
+  <h2>Acronyms and words in this lesson</h2>
+  <ul>
+    <li>API Gateway: an API management tool that sits between clients and a group of backend services.</li>
+    <li>Rate limiting: capping how many requests a client can make in a time window, to stop abuse or overuse.</li>
+    <li>Round trip: one request out and one response back. Fewer round trips means a faster app, especially on mobile data.</li>
+    <li>Monetise: charge for API use, through a billing system.</li>
+    <li>Single point of failure: one part that, if it breaks, brings everything down.</li>
+    <li>API key: a secret string a client sends to prove who it is.</li>
+  </ul>
+
+  <h2>What it does</h2>
+  <p>It receives each client request, calls whichever backend services are needed, combines the results, and returns one response.</p>
+  <p>Real-life example: a hotel reception desk. Guests don't phone housekeeping, the kitchen and maintenance separately. They ask reception, which checks who they are, passes the request to the right team, and gives one answer back.</p>
+
+  <h2>Why use one</h2>
+  <ul>
+    <li>Protection: authentication plus rate limiting against misuse and overuse.</li>
+    <li>Insight: analytics and monitoring of how the APIs are used.</li>
+    <li>Money: billing for API use.</li>
+    <li>One front door: a single point of contact and a single response.</li>
+    <li>Freedom behind the door: add, remove or replace services without clients noticing.</li>
+  </ul>
+
+  <h2>Online store example from the video</h2>
+  <ul>
+    <li>Product information service: id, name, price.</li>
+    <li>Inventory service: what's in stock.</li>
+    <li>Order service: place orders.</li>
+    <li>Authentication service: validate users.</li>
+  </ul>
+  <p>Without a gateway, the client has to know and call all four itself. With one, the backend can change hosts, add or remove instances, or swap the order service for a new one, and the client never notices.</p>
+
+  <h2>Benefits</h2>
+  <ol>
+    <li>Hides how the app is split into microservices. The calling logic moves from the client to the gateway.</li>
+    <li>Gives each client the best API for it, whoever the client is (the BFF idea from cn-10).</li>
+    <li>Fewer round trips: data from several services in one call.</li>
+    <li>One standard protocol to the outside world, however the services talk internally.</li>
+  </ol>
+
+  <h2>Drawbacks</h2>
+  <ol>
+    <li>Another component to build and maintain.</li>
+    <li>Can become a single point of failure if it isn't designed carefully (the usual fix is running several gateway instances).</li>
+    <li>Adds response time because of the extra network hop.</li>
+  </ol>
+  <p>Memory tip: "More, Fail, Slow."</p>
+
+  <h2>Products</h2>
+  <ul>
+    <li>Managed: IBM DataPower Gateway, Google Apigee and Cloud Endpoints, Microsoft Azure API Management, Amazon API Gateway.</li>
+    <li>Open source: Kong (the most popular), Apache APISIX, Tyk (also has a managed version), Gloo (also has an enterprise version).</li>
+  </ul>
+  <p>For Java and Spring, there's also Spring Cloud Gateway, which is free and open source.</p>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+ON request (apiKey, path)
+    IF apiKey unknown -> 401 Unauthorised
+    count this client's requests in the window
+    IF over the limit -> 429 Too Many Requests
+    IF path is /product-page/{id}
+        call product service AND inventory service
+        combine into one response (one round trip for the client)
+    ELSE IF path is /orders -> pass to order service
+    ELSE -> 404
+  </code></pre>
+</body>
+</html>

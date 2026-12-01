@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-01 Course Overview: Cloud Native, Microservices, Containers, DevOps and Agile</title>
+</head>
+<body>
+  <h1>cn-01 Course Overview</h1>
+  <p>Course: Cloud Native, Microservices, Containers, DevOps and Agile. Part of the IBM Java Developer Professional Certificate.</p>
+
+  <h2>Acronyms in this course</h2>
+  <ul>
+    <li>CNCF: Cloud Native Computing Foundation. The group that looks after open-source cloud tools like Kubernetes.</li>
+    <li>CI/CD: Continuous Integration / Continuous Delivery. Every push is tested and built automatically, then released automatically.</li>
+    <li>REST: Representational State Transfer. A style of web API using GET, POST, PUT and DELETE.</li>
+    <li>API: Application Programming Interface. The menu of requests one program can make to another.</li>
+    <li>API Gateway: one front door that routes requests to the right microservice.</li>
+    <li>GraphQL: a query language for APIs where the client asks for exactly the fields it wants.</li>
+    <li>TDD: Test-Driven Development. Write the failing test first, then the code to pass it.</li>
+    <li>BDD: Behaviour-Driven Development. Tests written as plain-English scenarios (Given, When, Then).</li>
+    <li>Scrum: an Agile way of working in short sprints with set meetings and roles.</li>
+    <li>cURL: client URL, a command-line tool for calling APIs.</li>
+  </ul>
+
+  <h2>What the course is about</h2>
+  <p>It's about building, shipping and running modern applications as small services in containers, released through automated pipelines, by teams working in short Agile cycles.</p>
+  <p>Real-life example: a food court. Instead of one giant restaurant (a monolith), each stall (microservice) does one thing. Every stall serves food in the same standard containers (Docker). A manager moves stalls around and opens more when it gets busy (Kubernetes). Every new dish passes the same kitchen checks before it's served (CI/CD), and the team plans the menu in short weekly cycles (Scrum).</p>
+
+  <h2>The six modules</h2>
+  <ol>
+    <li>Cloud Native Applications: cloud basics, cloud-native design, hybrid cloud, the CNCF, modernisation and CI/CD.</li>
+    <li>Microservices with REST and API Gateways: designing microservices, building REST APIs in Java, testing with Swagger, cURL and Postman, gateways, and a GraphQL intro.</li>
+    <li>Containers: Docker architecture, images and objects, Kubernetes, and the IBM Cloud Container Registry.</li>
+    <li>DevOps and CI/CD: TDD, BDD and pipelines with Tekton.</li>
+    <li>Agile and Scrum: user stories, backlog refinement, sprint planning, reviews and retrospectives.</li>
+    <li>Guided project and wrap-up, followed by the final assessment.</li>
+  </ol>
+
+  <h2>Where I've already seen this</h2>
+  <ul>
+    <li>REST API and Swagger: my Fraud Rule Engine endpoints and /swagger-ui.html.</li>
+    <li>Docker: the multi-stage Dockerfile in the fraud engine.</li>
+    <li>CI/CD: the GitHub Actions workflow that tests, builds the image and checks /actuator/health.</li>
+    <li>Health checks: Spring Boot Actuator in the fraud engine and the retail backend.</li>
+    <li>Agile: the MUB 5-day sprint.</li>
+  </ul>
+
+  <h2>Tools I'll use</h2>
+  <ul>
+    <li>Docker, GitHub, Tekton Pipelines, Postman, Swagger, cURL.</li>
+    <li>Use GitHub for boards and issues instead of Zenhub, as the course itself recommends.</li>
+  </ul>
+
+  <h2>Course objectives</h2>
+  <ul>
+    <li>Explain cloud-native concepts and microservices architecture.</li>
+    <li>Create RESTful APIs.</li>
+    <li>Apply DevOps and CI/CD practices.</li>
+    <li>Apply Agile and container best practices.</li>
+  </ul>
+
+  <h2>Pseudocode: the smallest possible microservice</h2>
+  <pre><code>
+START a tiny web server on port 8080
+WHEN someone calls GET /health
+    REPLY 200 with {"status":"UP"}
+WHEN someone calls GET /hello
+    REPLY 200 with a greeting
+KEEP running until stopped
+  </code></pre>
+
+  <h2>Why /health matters in the cloud</h2>
+  <p>In the cloud, nobody watches a service by eye. Kubernetes and pipelines call /health over and over. If it stops saying UP, the platform restarts the service or stops sending it traffic.</p>
+  <p>Real-life example: a security guard doing radio checks every hour. If one post doesn't answer, someone goes to check on it.</p>
+</body>
+</html>

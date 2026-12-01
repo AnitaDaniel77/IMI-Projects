@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>db-21 Developing Java Applications with NoSQL Databases</title>
+</head>
+<body>
+  <h1>db-21 Developing Java Applications with NoSQL Databases</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>URI: Uniform Resource Identifier, the address of a database, like mongodb://localhost:27017.</li>
+    <li>CRUD: Create, Read, Update, Delete.</li>
+    <li>SDN: Spring Data Neo4j, the Spring module for Neo4j.</li>
+    <li>Flux: InfluxDB 2's query language, written as steps joined by |&gt; (a pipe, meaning "then").</li>
+  </ul>
+
+  <h2>The big idea</h2>
+  <p>Spring Boot hides the connection setup and gives each database a repository, just like JpaRepository in db-13. The pattern is the same three steps every time:</p>
+  <ol>
+    <li>Put the connection details in application.properties.</li>
+    <li>Write an entity class with the right annotation.</li>
+    <li>Extend the right repository interface, then call save, find and delete.</li>
+  </ol>
+  <p>Real-life example: Capitec, Absa and FNB all use different systems, but a debit order form looks the same to you. Spring Data is that standard form, and the database behind it can change.</p>
+
+  <h2>Side by side</h2>
+  <ul>
+    <li>MongoDB: entity annotation @Document, repository MongoRepository, stores documents in collections.</li>
+    <li>Neo4j: entity annotation @Node, repository Neo4jRepository, stores nodes and relationships.</li>
+    <li>InfluxDB: entity annotation @Measurement, no Spring Data repository, uses the InfluxDB client directly.</li>
+    <li>For comparison, JPA (db-13): @Entity with JpaRepository, stores rows in tables.</li>
+  </ul>
+
+  <h2>MongoDB with Spring Boot</h2>
+  <ul>
+    <li>Properties: the database URI and database name.</li>
+    <li>@Document(collection = "products") marks the class as a collection.</li>
+    <li>@Id marks the primary key. Mongo fills it in with a generated id.</li>
+    <li>MongoRepository gives save, findById, findAll, deleteById for free.</li>
+    <li>Derived queries: Spring reads a method name like findByCategory and builds the query on the category field.</li>
+  </ul>
+  <p>CRUD flow: new Product, then save (create), findByCategory (read), setPrice then save again (update, since save with an existing id overwrites), deleteById (delete).</p>
+  <p>Money tip: I used BigDecimal for price with @Field(targetType = DECIMAL128), so Mongo stores it as an exact decimal, not text.</p>
+
+  <h2>InfluxDB with Spring Boot</h2>
+  <ul>
+    <li>Properties: url, token (like a password), org (your organisation in Influx) and bucket (where the data lives, like a table).</li>
+    <li>@Measurement(name = "sensor_data") marks the class as a measurement.</li>
+    <li>@Column(tag = true) marks indexed tags. @Column(timestamp = true) marks the time.</li>
+    <li>InfluxDBClientFactory.create builds the client. The token goes in as a char[] because the library asks for it that way.</li>
+    <li>Write: writeMeasurement. Read: a Flux query with range(start: -1h). Delete: the delete API with a time range ending 30 days ago.</li>
+  </ul>
+  <p>Real-life example: a token is like your Capitec app PIN. It proves who you are without sending your username and password every time.</p>
+
+  <h2>Neo4j with Spring Boot</h2>
+  <ul>
+    <li>Properties: the URI (bolt://localhost:7687), username and password.</li>
+    <li>@Node marks the class as a node.</li>
+    <li>@Relationship(type = "FRIENDS_WITH", direction = OUTGOING) on a List field stores the edges. Outgoing means the arrow points from this user to their friends.</li>
+    <li>Neo4jRepository gives save, findAll, deleteById. findByName is a derived query I add myself.</li>
+  </ul>
+  <p>CRUD flow: save Alice, findByName("Alice"), save Bob, add Bob to Alice's friends list, then save Alice again so the edge is written.</p>
+  <p>Real-life example: adding someone on WhatsApp. You save a contact (node), then the link between you exists once you add them (relationship). Saving Alice again is pressing "save" on that contact.</p>
+
+  <h2>Corrections to the video</h2>
+  <ul>
+    <li>The annotation is @Measurement (from com.influxdb.annotations), not "InfluxMeasurement".</li>
+    <li>spring.influx.token, org and bucket aren't built-in Spring Boot properties. They're my own settings, read with @Value. Spring Boot's old InfluxDB auto-setup was removed in Boot 3.4.</li>
+    <li>Setters like setPrice come from the entity class you write, not from Spring.</li>
+    <li>deleteByPrice and similar aren't free. Spring builds them from the name, but you still have to declare them in the repository.</li>
+  </ul>
+
+  <h2>Pseudocode</h2>
+  <pre><code>
+ON STARTUP
+  MONGO
+    save product "Wireless Mouse", Electronics, 29.99, stock 100
+    find products where category = Electronics, print them
+    change the mouse price to 24.99, save again
+    delete the mouse by id
+
+  INFLUX
+    write a sensor reading (sensor S1, office, 22.5 degrees, now)
+    query readings from the last hour, print them
+    delete readings older than 30 days
+
+  NEO4J
+    save user Alice
+    find Alice by name
+    save user Bob
+    add Bob to Alice's friends, save Alice
+    print Alice's friends
+  </code></pre>
+
+  <h2>Tips for reading this code</h2>
+  <ul>
+    <li>Look at the annotation on top of the class first. It tells you which database it belongs to.</li>
+    <li>Look at what the repository extends. That tells you which methods you get for free.</li>
+    <li>Read findByX as "SELECT where X equals".</li>
+  </ul>
+
+  <h2>Key takeaways</h2>
+  <ul>
+    <li>Spring Boot hides the configuration and gives repositories for many database types.</li>
+    <li>Connection details for all three live in application.properties.</li>
+    <li>MongoDB and Neo4j have Spring Data repositories. InfluxDB uses its own client.</li>
+    <li>Same habits as JPA: entity, repository, derived queries, save to update.</li>
+  </ul>
+</body>
+</html>

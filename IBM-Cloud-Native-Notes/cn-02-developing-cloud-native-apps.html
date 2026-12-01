@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-02 Developing Cloud Native Applications</title>
+</head>
+<body>
+  <h1>cn-02 Developing Cloud Native Applications</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>IaaS: Infrastructure as a Service. You rent servers, storage and networks, and manage everything on top yourself (for example, a virtual machine on AWS).</li>
+    <li>PaaS: Platform as a Service. You bring your code, and the provider runs the servers, operating system and runtime (for example, Heroku or IBM Cloud Code Engine).</li>
+    <li>SaaS: Software as a Service. You just use finished software in the browser (for example, Gmail, Microsoft Teams or Salesforce).</li>
+    <li>API: Application Programming Interface, how services talk to each other.</li>
+    <li>DevOps: Development plus Operations. The people who write the code and the people who run it work as one team, with automation in between.</li>
+  </ul>
+  <p>Real-life example for IaaS, PaaS and SaaS, using a meal. IaaS is renting a kitchen, where you buy the ingredients and cook. PaaS is a meal kit, where the kitchen and ingredients are sorted and you just cook. SaaS is ordering from a restaurant, where you just eat.</p>
+
+  <h2>What a cloud native application is</h2>
+  <p>It's an application made of microservices that work together and are built to use what the cloud gives you: scaling on demand, automatic recovery, and paying for what you use. Netflix and Pinterest are the usual examples. Netflix moved from one big application to hundreds of small services, so one failing piece doesn't take the whole site down.</p>
+
+  <h2>Monolith vs cloud native</h2>
+  <ul>
+    <li>Monolith: one big application with one codebase and one deployment. A small change means redeploying everything, and one bug can crash the whole thing.</li>
+    <li>Cloud native: many small services, each with one job, deployed on its own. You can scale just the busy part and update one service without touching the others.</li>
+  </ul>
+  <p>Real-life example: a monolith is one big branch where every service happens at one counter. If that counter's system goes down, nobody gets helped. Cloud native is separate counters for deposits, card replacements and loans. If the loans system goes down, deposits keep working, and on payday you can open more deposit counters only.</p>
+  <p>The trade-off: microservices are harder to run. You get more moving parts, network calls between services, and more to monitor. A small app is often fine as a monolith.</p>
+
+  <h2>What the module will cover</h2>
+  <ul>
+    <li>Cloud databases running in a public or hybrid cloud (hybrid means part on your own servers, part in a public cloud).</li>
+    <li>Kubernetes for running containers at scale.</li>
+    <li>PaaS and SaaS offerings.</li>
+    <li>Containers, languages, microservices and APIs.</li>
+    <li>Agile DevOps, continuous delivery and toolchains that automate building, testing and deploying.</li>
+  </ul>
+
+  <h2>Pseudocode: the same shop two ways</h2>
+  <pre><code>
+MONOLITH
+  one class does orders, payments and emails
+  checkout: save order, take payment, send email (all in one place)
+
+MICROSERVICES
+  OrderService only saves orders
+  PaymentService only takes payments
+  EmailService only sends emails
+  checkout asks each service in turn
+  if EmailService fails, the order and payment still go through
+  </code></pre>
+
+  <h2>Tip</h2>
+  <p>When you're deciding whether something should be its own service, ask: "Could this change, scale or fail on its own?" If yes, it's a candidate for a separate service.</p>
+</body>
+</html>

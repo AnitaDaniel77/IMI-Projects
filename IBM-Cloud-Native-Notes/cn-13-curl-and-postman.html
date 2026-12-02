@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>cn-13 Making API Requests using cURL and Postman</title>
+</head>
+<body>
+  <h1>cn-13 Making API Requests using cURL and Postman</h1>
+
+  <h2>Acronyms in this lesson</h2>
+  <ul>
+    <li>cURL: Client URL, a command-line tool for sending data to and from servers. Created in 1998.</li>
+    <li>URL: Uniform Resource Locator, a web address.</li>
+    <li>HTTP / HTTPS: the web's protocol, and its encrypted version.</li>
+    <li>FTP: File Transfer Protocol, for moving files.</li>
+    <li>IMAP: Internet Message Access Protocol, for reading email.</li>
+    <li>Header: extra information sent with a request, like "I want JSON".</li>
+    <li>PATCH: an HTTP method that updates only some fields (PUT replaces the whole record).</li>
+  </ul>
+
+  <h2>cURL</h2>
+  <ul>
+    <li>A command-line tool that sends requests to a URL. You can use it in a terminal or in scripts.</li>
+    <li>Common uses: downloading files, testing endpoints, debugging and logging errors.</li>
+    <li>Protocols include HTTP, HTTPS, FTP and IMAP.</li>
+    <li>Options start with - or --. Single-dash options that take no value can be joined, so -i -s becomes -is.</li>
+  </ul>
+
+  <h3>The options I'll use most</h3>
+  <ul>
+    <li>-X METHOD: chooses the HTTP method, like -X POST. It must be a capital X. The video says "hyphen x", but a lowercase -x sets a proxy instead.</li>
+    <li>-H "Header: value": adds a header, like -H "Accept: application/json".</li>
+    <li>-d "data": sends a body. On its own it also switches the method to POST.</li>
+    <li>-i: shows the status line and response headers.</li>
+    <li>-s: silent, hides the progress bar.</li>
+  </ul>
+  <p>Example from the video, broken down:</p>
+  <pre><code>curl -X GET http://localhost:8080/products -H "Accept: application/json"</code></pre>
+  <ul>
+    <li>-X GET: the method</li>
+    <li>the URL: what to call</li>
+    <li>-H: "please answer in JSON"</li>
+    <li>Output: the product list as JSON</li>
+  </ul>
+  <p>Real-life example: cURL is like phoning a branch and reading out exactly what you want. It's fast and precise, but you have to know the right words.</p>
+
+  <h2>Postman</h2>
+  <ul>
+    <li>An API platform for creating, testing, sharing and documenting APIs, with a point-and-click screen.</li>
+    <li>Can run many requests in order, and repeat them in iterations.</li>
+    <li>Supports GET, POST, PUT, PATCH and more, and can turn a request into code (JavaScript, Python, Java).</li>
+    <li>Example: the WhatsApp Business Platform Cloud API uses Postman collections with pre-filled data, so developers go from signing up to sending test messages in minutes.</li>
+    <li>Use it in the browser or as a desktop app. The free plan covers everything in this course.</li>
+  </ul>
+  <p>Steps: new tab, pick GET, paste the service URL, click Send, read the response, then save the request to your workspace to reuse it later.</p>
+  <p>Real-life example: Postman is the banking app. Same bank, same requests as phoning, but with buttons, saved favourites and history.</p>
+
+  <h2>cURL vs Postman vs code</h2>
+  <ul>
+    <li>cURL: quick checks, scripts and pipelines (my fraud engine's CI uses curl for the health check).</li>
+    <li>Postman: exploring an API, saving collections, sharing with a team.</li>
+    <li>Java HttpClient: when your own program needs to call another service.</li>
+  </ul>
+
+  <h2>Pseudocode: calling an API from Java</h2>
+  <pre><code>
+make one HttpClient (reuse it)
+GET /products with header Accept: application/json, print status and body
+POST /products with body "Keyboard,599.00", print status (expect 201)
+DELETE /products/3, print status (expect 204)
+  </code></pre>
+</body>
+</html>

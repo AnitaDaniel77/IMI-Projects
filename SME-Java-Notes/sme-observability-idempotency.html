@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SME 3 Dec 2026: Rules, Observability, Idempotency and Resilience</title>
+</head>
+<body>
+  <h1>SME Session, 3 Dec 2026 (Hilbert)</h1>
+  <p>Topics: clear rules for Capstone 4, observability and audit logs, load balancers, idempotency, provider outages, and interview readiness.</p>
+
+  <h2>Words and acronyms</h2>
+  <ul>
+    <li>Observability: being able to tell that something went wrong, and trace where.</li>
+    <li>Audit log: a record of every step a transaction went through, with times.</li>
+    <li>Correlation ID: one ID (like the transaction ID) stamped on every log line, so you can filter all the logs for one transaction.</li>
+    <li>Load balancer: receives public traffic and shares requests across instances of the app, using a policy.</li>
+    <li>Instance: one running copy of the app.</li>
+    <li>Idempotency: sending the same request many times has the same effect as sending it once.</li>
+    <li>Retry policy: the rules for how often and how long to retry a failed call.</li>
+    <li>Resilience: the system keeps working (or fails safely) when parts break.</li>
+    <li>Onion architecture: layers around a core. Domain model in the middle, then application, then infrastructure, with web on the outside.</li>
+  </ul>
+
+  <h2>1. Capstone 4: clear rules</h2>
+  <ul>
+    <li>Show a set of rules, applied with the strategy pattern, that make the decision based on conditions you define.</li>
+    <li>A reviewer must be able to read the rules and see the app behave exactly that way. For example, "below R500, use the wallet".</li>
+    <li>No assumed rules. Every rule is explicit in code, with a comment, or listed in the README.</li>
+    <li>You may add context flags, like isInternational, or a high-risk customer (no ID number given) who only gets certain payment methods, as long as you document why.</li>
+    <li>Providers can be unavailable (Capitec down, FNB down). Even the fallback can be down, so check isAvailable before using it.</li>
+  </ul>
+  <p>Real-life example: a bank's credit policy. Every consultant applies the same written rules, and an auditor can check any decision against them.</p>
+
+  <h2>2. Observability and audit logs</h2>
+  <ul>
+    <li>Requests enter through the web layer (often behind a load balancer). The application layer applies business rules and talks to providers. Infrastructure handles the database and storage.</li>
+    <li>Log every status change in a transaction history table: received, routed, pending approval, approved, paid out (or pending investigation).</li>
+    <li>Log calls to providers too, not just your own steps.</li>
+    <li>Tag every log line with the transaction ID, so tools like Datadog, or a structured logging formatter, can filter one transaction's whole story.</li>
+    <li>Keep account numbers and personal data out of the logs.</li>
+  </ul>
+  <p>The Binance story: a customer approves a payment and the money leaves their wallet, but the provider never confirms. Your app waits through the 3-minute window, then moves the transaction to "pending investigation". The customer is angry and the provider says "your system is broken". Without logs you spend hours guessing. With logs you can show every step in seconds.</p>
+  <p>Hilbert's points: in fintech it's people's money and it's time-sensitive. Customers don't care about Java or Spring, they want to know what happened, fast. Be accountable for your own service before pointing at someone else's.</p>
+  <p>Real-life example: a courier tracking page. Collected, at hub, out for delivery, delivered. When a parcel goes missing, you know exactly which step it reached.</p>
+
+  <h2>3. Load balancer</h2>
+  <ul>
+    <li>It sits at the public front, receives requests and passes them to the right instance.</li>
+    <li>When it's busy, more instances can spin up (for example, 10 more when memory is high).</li>
+    <li>Open question: if a follow-up request lands on a different instance, how does that instance know about the first one? Answer: keep services stateless and put shared state in a database (see cn-04).</li>
+  </ul>
+  <p>Real-life example: a waiter passing orders to cooks. On a busy night, you add cooks, and the waiter shares orders out between them.</p>
+
+  <h2>4. Idempotency</h2>
+  <ul>
+    <li>The problem: a customer with bad network keeps pressing retry. When the signal returns, every queued request goes through, and they lose R30,000.</li>
+    <li>The fix: each payment carries an idempotency key. The first request is processed. Any repeat with the same key gets the original answer ("we've already got your payment, waiting for the outcome") and nothing is paid again.</li>
+    <li>It goes with a retry policy, and can be enforced in the database (a unique key) or at the web layer.</li>
+  </ul>
+  <p>Real-life example: a lift button. Pressing it ten times doesn't call ten lifts.</p>
+
+  <h2>5. Coming next</h2>
+  <p>Deeper sessions on retry policies, idempotency, resilience, observability and databases, then how it all fits together, plus interview readiness: knowing when to bring up SOLID, Docker or load balancers, and explaining them with real examples.</p>
+
+  <h2>Links to my own work</h2>
+  <ul>
+    <li>Fraud Rule Engine report: Observability 1/10 and "duplicate submissions create two records". These notes are the fix (logging with a transaction ID, an idempotency key).</li>
+    <li>Capstone 4: PaymentProvider.isAvailable() is the availability check. The audit trail maps to RouteDecision reasons and DecisionLogger.</li>
+  </ul>
+
+  <h2>Pseudocode for the demo</h2>
+  <pre><code>
+pay(request)
+    IF this idempotency key was seen before
+        return the earlier result, pay nothing
+    log RECEIVED
+    FOR each rule in declared order
+        IF rule matches
+            IF its provider is available, use it
+            ELSE IF fallback is available, use fallback and log why
+            stop at the first matching rule
+    IF no provider, log REJECTED and stop
+    log PENDING_APPROVAL (sent to provider)
+    IF provider confirms, log APPROVED then PAID_OUT
+    ELSE log PENDING_INVESTIGATION (no confirmation in 3 min)
+    remember the key with its result
+  </code></pre>
+</body>
+</html>
